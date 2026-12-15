@@ -1,6 +1,7 @@
 # Soundwave
 
 A lightweight, Spotify-inspired music player for your own audio files. The app stores imported tracks and playlists in this browser on this device.
+https://ashwinvnayak462.github.io/Soundwave/
 
 ## Use it
 
