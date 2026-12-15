@@ -306,10 +306,16 @@ html,body{width:100%;max-width:100%;overflow:hidden}
 }
 
 @media(max-width:640px){
+  .app-shell{
+    grid-template-rows:minmax(0,1fr) 61px calc(68px + env(safe-area-inset-bottom));
+  }
   .mobile-nav{
     grid-template-columns:repeat(5,minmax(0,1fr));
-    height:62px;
-    padding:5px 4px max(5px,env(safe-area-inset-bottom));
+    height:68px;
+    position:relative;
+    bottom:12px;
+    margin-bottom:0;
+    padding:5px 4px 7px;
   }
   .mobile-nav-item{
     min-height:50px;
