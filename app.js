@@ -80,6 +80,11 @@ $('install-app').onclick=async()=>{
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   $('install-app').hidden=true;
 }
+if('getInstalledRelatedApps' in navigator){
+  navigator.getInstalledRelatedApps().then(apps=>{
+    if(apps.length)$('install-app').hidden=true;
+  }).catch(()=>{});
+}
 window.addEventListener('appinstalled',()=>{
   installPrompt=null;
   $('install-app').hidden=true;
