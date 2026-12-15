@@ -15,7 +15,8 @@ run('npm', ['run', 'build:web'], { cwd: __dirname });
 run('npx', ['cap', 'sync', 'android'], { cwd: __dirname });
 
 const androidDir = path.join(__dirname, 'android');
-const gradle = process.platform === 'win32'
-  ? 'gradlew.bat'
-  : './gradlew';
-run(gradle, ['assembleDebug'], { cwd: androidDir });
+if (process.platform === 'win32') {
+  run('gradlew.bat', ['assembleDebug'], { cwd: androidDir });
+} else {
+  run('bash', ['gradlew', 'assembleDebug'], { cwd: androidDir });
+}
