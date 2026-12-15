@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Soundwave">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <title>Soundwave — Your music</title>
 </head>
 <body>
@@ -69,13 +69,19 @@
         <footer class="full-player-footer"><span>♫ &nbsp; On this device</span><button id="full-library-btn" aria-label="Open your library" title="Open your library">☷</button></footer>
       </div>
     </section>
-    <nav class="mobile-nav" aria-label="Mobile navigation"><button class="mobile-nav-item active" data-view="home"><span>⌂</span>Home</button><button class="mobile-nav-item" data-view="search"><span>⌕</span>Search</button><button class="mobile-nav-item" data-view="library"><span>▤</span>Library</button><button class="mobile-nav-item" data-view="themes"><span>◉</span>Themes</button><button class="mobile-nav-item" data-view="favorites"><span>♥</span>Liked</button></nav>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-item active" data-view="home"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-6h5v6"/></svg></span><b>Home</b></button>
+      <button class="mobile-nav-item" data-view="search"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></span><b>Search</b></button>
+      <button class="mobile-nav-item" data-view="library"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="3" height="16"/><rect x="9" y="4" width="12" height="16"/><path d="M12 8h6M12 12h6M12 16h4"/></svg></span><b>Library</b></button>
+      <button class="mobile-nav-item" data-view="themes"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v5M20 12h-5M12 20v-5M4 12h5"/></svg></span><b>Themes</b></button>
+      <button class="mobile-nav-item" data-view="favorites"><span class="mobile-nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5 4.5 13A5.2 5.2 0 0 1 12 5.7 5.2 5.2 0 0 1 19.5 13z"/></svg></span><b>Liked</b></button>
+    </nav>
   </div>
   <input id="file-input" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus,.aiff,.wma" multiple hidden>
   <dialog id="install-help" class="modal"><div class="modal-kicker">LISTEN ANYTIME</div><h2>Install Soundwave</h2><p id="install-help-text">Use your browser menu to add Soundwave to your Home Screen.</p><div class="modal-actions"><button class="primary-button" id="close-install-help">Got it</button></div></dialog>
   <dialog id="playlist-dialog" class="modal"><form method="dialog" id="playlist-form"><div class="modal-kicker">MAKE IT YOURS</div><h2>Create a playlist</h2><p>Give your collection a name.</p><input id="playlist-name" maxlength="50" placeholder="My playlist" required><div class="modal-actions"><button class="text-button" value="cancel">Cancel</button><button class="primary-button" id="save-playlist" value="create">Create playlist</button></div></form></dialog>
   <div class="toast" id="toast" role="status"></div>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
 

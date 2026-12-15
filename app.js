@@ -48,6 +48,38 @@ function setup(){const prefs=loadPrefs();applyTheme(prefs.theme||'lime');playlis
 setup();
 function syncFullPlayer(){const playing=!!currentTrack&&!audio.paused;$('full-play-btn').textContent=playing?'Ⅱ':'▶';$('full-play-btn').setAttribute('aria-label',playing?'Pause':'Play');const shuffled=$('shuffle-btn').classList.contains('on');$('full-shuffle-btn').classList.toggle('on',shuffled);const repeat=$('repeat-btn');$('full-repeat-btn').classList.toggle('on',repeat.classList.contains('on'));$('full-repeat-btn').classList.toggle('repeat-one',repeat.classList.contains('repeat-one'));$('full-repeat-btn').title=repeat.title;$('full-repeat-btn').setAttribute('aria-label',repeat.title);const slider=$('full-seek-slider'),pct=Number($('seek-slider').value)||0;slider.value=pct;slider.style.setProperty('--progress',`${pct/10}%`);$('full-current-time').textContent=$('current-time').textContent;$('full-total-time').textContent=$('total-time').textContent}
 $('open-player-page').onclick=openPlayerPage;$('close-player-page').onclick=closePlayerPage;$('full-play-btn').onclick=()=>$('play-btn').click();$('full-shuffle-btn').onclick=()=>$('shuffle-btn').click();$('full-previous-btn').onclick=previous;$('full-next-btn').onclick=next;$('full-repeat-btn').onclick=()=>$('repeat-btn').click();$('full-like').onclick=()=>$('now-like').click();$('full-seek-slider').oninput=e=>{$('seek-slider').value=e.target.value;$('seek-slider').dispatchEvent(new Event('input',{bubbles:true}));syncFullPlayer()};$('full-library-btn').onclick=()=>{closePlayerPage();currentView='library';activePlaylist=null;$('search-input').value='';render()};$('shuffle-btn').addEventListener('click',syncFullPlayer);$('repeat-btn').addEventListener('click',syncFullPlayer);audio.addEventListener('timeupdate',syncFullPlayer);audio.addEventListener('loadedmetadata',syncFullPlayer);audio.addEventListener('play',syncFullPlayer);audio.addEventListener('pause',syncFullPlayer);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('now-playing-page').hidden)closePlayerPage()});syncFullPlayer();
+$('install-app').onclick=async()=>{
+  if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+    notify('Soundwave is already installed');
+    return;
+  }
+  if(installPrompt){
+    installPrompt.prompt();
+    const choice=await installPrompt.userChoice;
+    if(choice.outcome==='accepted'){
+      notify('Installing Soundwave…');
+      $('install-app').hidden=true;
+    }
+    installPrompt=null;
+    return;
+  }
+  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const android=/Android/i.test(navigator.userAgent);
+  const chromelike=/Chrome|Chromium|Edg/i.test(navigator.userAgent);
+  if(ios){
+    $('install-help-text').textContent='In Safari, tap Share, then choose Add to Home Screen.';
+  }else if(android&&chromelike){
+    $('install-help-text').textContent='Open Chrome’s menu (⋮), then choose Install app or Add to Home screen.';
+  }else if(chromelike){
+    $('install-help-text').textContent='Open Chrome’s menu (⋮), choose Cast, save and share, or look for Install Soundwave in the address bar.';
+  }else{
+    $('install-help-text').textContent='Open your browser menu and choose Install app or Add to Home screen.';
+  }
+  $('install-help').showModal();
+};
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
+  $('install-app').hidden=true;
+}
 window.addEventListener('appinstalled',()=>{
   installPrompt=null;
   $('install-app').hidden=true;
