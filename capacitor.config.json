@@ -1,0 +1,13 @@
+{
+  "appId": "com.ashwinvnayak.soundwave",
+  "appName": "Soundwave",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#090a0a"
+  }
+}

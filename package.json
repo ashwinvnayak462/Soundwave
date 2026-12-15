@@ -1,0 +1,29 @@
+{
+  "name": "soundwave",
+  "version": "1.0.0",
+  "description": "A lightweight, Spotify-inspired music player for your own audio files. The app stores imported tracks and playlists in this browser on this device.\r https://ashwinvnayak462.github.io/Soundwave/",
+  "main": "app.js",
+  "scripts": {
+    "build:web": "node build-dist.js",
+    "android:add": "npm run build:web && npx cap add android",
+    "android:sync": "npm run build:web && npx cap sync android",
+    "android:debug": "npm run build:web && npx cap sync android && cd android && gradlew.bat assembleDebug"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashwinvnayak462/Soundwave.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ashwinvnayak462/Soundwave/issues"
+  },
+  "homepage": "https://github.com/ashwinvnayak462/Soundwave#readme",
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

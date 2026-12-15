@@ -12,3 +12,16 @@ https://ashwinvnayak462.github.io/Soundwave/
 
 The browser may ask permission to use device storage. Clearing the browser's site data also clears this library. Audio format support depends on the phone's browser.
 
+## Android APK
+
+The repository includes a Capacitor Android wrapper.
+
+```powershell
+npm ci
+npm run android:debug
+```
+
+The generated debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
+GitHub Actions also builds `Soundwave-debug.apk` after pushes to `main`; download it from the workflow run's **Artifacts** section.
+
