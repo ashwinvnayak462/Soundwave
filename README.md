@@ -14,6 +14,8 @@ The browser may ask permission to use device storage. Clearing the browser's sit
 
 ## Android APK
 
+**[Download Soundwave-debug.apk](https://github.com/ashwinvnayak462/Soundwave/releases/download/v1.0.0/Soundwave-debug.apk)**
+
 The repository includes a Capacitor Android wrapper.
 
 ```powershell
