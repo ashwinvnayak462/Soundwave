@@ -53,29 +53,39 @@ $('install-app').onclick=async()=>{
     notify('Soundwave is already installed');
     return;
   }
-  if(installPrompt){
-    installPrompt.prompt();
-    const choice=await installPrompt.userChoice;
-    if(choice.outcome==='accepted'){
-      notify('Installing Soundwave…');
+  $('install-app').disabled=true;
+  $('install-app').textContent='Installing…';
+  try{
+    if(typeof navigator.install==='function'){
+      await navigator.install();
+      notify('Soundwave installed');
       $('install-app').hidden=true;
+      return;
     }
-    installPrompt=null;
-    return;
+  }catch(e){
+    if(e?.name==='AbortError'){
+      notify('Installation cancelled');
+      $('install-app').disabled=false;
+      $('install-app').textContent='Install app';
+      return;
+    }
   }
-  const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
-  const android=/Android/i.test(navigator.userAgent);
-  const chromelike=/Chrome|Chromium|Edg/i.test(navigator.userAgent);
-  if(ios){
-    $('install-help-text').textContent='In Safari, tap Share, then choose Add to Home Screen.';
-  }else if(android&&chromelike){
-    $('install-help-text').textContent='Open Chrome’s menu (⋮), then choose Install app or Add to Home screen.';
-  }else if(chromelike){
-    $('install-help-text').textContent='Open Chrome’s menu (⋮), choose Cast, save and share, or look for Install Soundwave in the address bar.';
-  }else{
-    $('install-help-text').textContent='Open your browser menu and choose Install app or Add to Home screen.';
+  if(installPrompt){
+    try{
+      installPrompt.prompt();
+      const choice=await installPrompt.userChoice;
+      if(choice.outcome==='accepted'){
+        notify('Installing Soundwave…');
+        $('install-app').hidden=true;
+        return;
+      }
+    }catch{
+      // Fall through to an explicit installability status.
+    }
   }
-  $('install-help').showModal();
+  notify('Chrome cannot install this app right now');
+  $('install-app').disabled=false;
+  $('install-app').textContent='Install app';
 };
 if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone){
   $('install-app').hidden=true;
