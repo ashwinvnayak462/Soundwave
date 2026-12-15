@@ -55,3 +55,278 @@ button{transition:color .18s ease,background .18s ease,border-color .18s ease,tr
 @media(max-width:640px){.full-player-shell{gap:clamp(7px,1.7dvh,14px)}.full-cover{width:min(100%,47dvh,430px)}.now-playing-page{padding-left:20px;padding-right:20px}.full-controls{margin-top:0}.full-player-footer{margin-top:auto}}
 @media(max-height:620px){.full-player-shell{gap:6px}.full-player-top{height:36px;flex-basis:36px}.full-cover{width:min(100%,40dvh,300px)}.full-play{width:52px;height:52px}.full-control{height:40px}}
 
+/* Teal-blue compact Spotify-style redesign */
+:root{
+  --bg:#071012;
+  --panel:#0d181a;
+  --panel2:#102225;
+  --line:#1a3033;
+  --muted:#91a7a9;
+  --text:#edf6f6;
+  --green:#27c5ca;
+  --green-deep:#1daeb3;
+  --accent-soft:rgba(39,197,202,.14)
+}
+:root[data-theme="teal"]{
+  --green:#27c5ca;
+  --green-deep:#1daeb3;
+  --accent-soft:rgba(39,197,202,.14)
+}
+body{background:var(--bg)}
+.app-shell{background:#05090a;gap:7px}
+.sidebar,.main-panel{background:var(--panel);border:1px solid rgba(123,190,194,.055)}
+.brand-mark{border-radius:50%;background:var(--green);color:#082225}
+.nav-item,.side-action{border-radius:7px}
+.nav-item.active{background:var(--accent-soft);color:#b8f4f4}
+.topbar{background:rgba(13,24,26,.96)}
+.search-box{background:#17282a;border:1px solid transparent;border-radius:999px;height:42px}
+.search-box:focus-within{border-color:rgba(39,197,202,.55);background:#1a3033}
+.search-box input{font-size:13px}
+.profile-pill{background:#091112;border-radius:999px}
+.install-button{border-radius:999px;min-height:36px;padding-inline:16px}
+.content-scroll{padding-top:18px}
+.notice{margin:0 0 22px;padding:9px 12px;border-radius:9px;background:#102225;border-color:#1b3437}
+.notice>span{border-radius:50%;background:#17383b}
+.section-heading h2{font-size:20px}
+.quick-grid{gap:9px}
+.quick-card{height:68px;border-radius:8px;background:#14282a;border:1px solid rgba(132,205,208,.07);box-shadow:none}
+.quick-card:hover{background:#1a3436;border-color:rgba(39,197,202,.28);transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.16)}
+.quick-card .quick-cover{height:68px;width:68px;flex-basis:68px;border-radius:7px 0 0 7px}
+.quick-card b{font-size:12px}
+.quick-play{width:34px;height:34px;flex-basis:34px;background:var(--green);color:#082225;opacity:0}
+.track-table thead{border-bottom-color:#20373a}
+.track-table tbody tr{border-radius:7px}
+.track-table tbody tr:hover{background:#13282a}
+.song-cover{border-radius:5px}
+.secondary-button{border-radius:999px;border-color:#29484b;background:#13282a}
+.heart-button,.like-button{border:0;border-radius:50%}
+.heart-button:hover,.like-button:hover{background:var(--accent-soft)}
+.row-play{border-radius:50%;border:0;background:var(--green);color:#082225;box-shadow:0 4px 12px rgba(39,197,202,.12)}
+.player-bar{background:#0e1b1d;border-top:1px solid #1b3033;border-radius:8px;box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.cover-art{border-radius:6px}
+.control-button{border-radius:50%;transition:transform .15s,background .15s,color .15s}
+.control-button:hover,.control-button.on{background:var(--accent-soft);color:var(--green);transform:none}
+.play-button{width:42px;height:42px;border-radius:50%;background:var(--green);color:#082225;padding-left:2px;box-shadow:0 5px 16px rgba(39,197,202,.18)}
+.play-button:hover{background:#50d3d6;transform:scale(1.06);box-shadow:0 0 0 5px var(--accent-soft)}
+.progress-row input{border-radius:999px;background:linear-gradient(to right,var(--green) 0%,var(--green) var(--progress,0%),#35484a var(--progress,0%),#35484a 100%)}
+.player-right input{background:linear-gradient(to right,var(--green) 0%,var(--volume,80%) var(--volume,80%),#35484a var(--volume,80%),#35484a 100%)}
+.mobile-nav-item.active{background:var(--accent-soft);color:#aef2f2}
+.modal{background:#102225;border-color:#29484b}
+.modal input{background:#17282a;border-color:#29484b}
+.toast{background:#d9f7f7;color:#09272a}
+:root[data-theme="teal"] .player-bar,:root[data-theme="teal"] .mobile-nav{background-color:#0e1b1d}
+
+@media(max-width:640px){
+  .app-shell{background:#071012}
+  .main-panel{border:0}
+  .topbar{background:#0d181a}
+  .content-scroll{padding-top:10px}
+  .notice{margin-bottom:16px}
+  .quick-grid{gap:8px}
+  .quick-card{height:58px}
+  .quick-card .quick-cover{height:58px;width:58px;flex-basis:58px}
+  .player-bar{background:#0e1b1d;border-radius:0}
+  .mobile-nav{background:#091315}
+  .play-button{width:38px;height:38px}
+}
+
+/* Circular Spotify-style control refinement */
+.brand-mark{width:32px;height:32px;border-radius:50%}
+.nav-item,.side-action{min-height:44px;padding:7px 9px}
+.nav-icon{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.025);font-size:17px}
+.nav-item.active .nav-icon{background:var(--green);color:#082225}
+.side-action{gap:10px}
+.create-icon,.liked-icon{width:30px;height:30px;border-radius:50%;flex:0 0 30px}
+.liked-icon{font-size:13px}
+.history-buttons button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+.profile-pill{height:36px;border-radius:999px}
+.profile-dot{width:26px;height:26px;border-radius:50%}
+.install-button{height:38px;border-radius:999px;padding-inline:18px}
+.quick-card{height:72px;grid-template-columns:72px minmax(0,1fr) 38px}
+.quick-card .quick-cover{height:72px;width:72px;flex-basis:72px;border-radius:8px 0 0 8px}
+.quick-card b{font-size:13px}
+.quick-play{width:38px;height:38px;flex-basis:38px;opacity:1;transform:none;margin-right:8px}
+.quick-card:hover .quick-play{opacity:1;transform:scale(1.06)}
+.secondary-button{height:38px;border-radius:999px;padding-inline:16px}
+.heart-button,.like-button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.row-actions{gap:7px}
+.heart-button{border:1px solid transparent}
+.heart-button:hover{border-color:rgba(39,197,202,.24)}
+.row-play{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.player-controls{gap:18px}
+.control-button{width:40px;height:40px;border-radius:50%}
+.play-button{width:48px;height:48px;border-radius:50%}
+.now-playing-open{border-radius:8px}
+.now-playing-open:hover{background:rgba(255,255,255,.025)}
+.now-playing-open:hover .cover-art{box-shadow:0 0 0 3px var(--accent-soft)}
+.mobile-nav-item{border-radius:12px}
+.mobile-nav-item.active{box-shadow:inset 0 0 0 1px rgba(39,197,202,.12)}
+
+@media(max-width:640px){
+  .nav-item,.side-action{min-height:40px}
+  .quick-card{height:60px;grid-template-columns:60px minmax(0,1fr)}
+  .quick-card .quick-cover{height:60px;width:60px;flex-basis:60px}
+  .quick-card b{font-size:11px}
+  .quick-play{display:none}
+  .profile-pill{display:none}
+  .install-button{height:36px;padding-inline:13px}
+  .player-controls{gap:8px}
+  .control-button{width:34px;height:34px}
+  .play-button{width:38px;height:38px}
+  .heart-button,.like-button{width:32px;height:32px}
+  .row-play{width:32px;height:32px}
+}
+
+/* Green default and compact reference-style player controls */
+:root{
+  --bg:#090a0a;
+  --panel:#111313;
+  --panel2:#191c1b;
+  --line:#282c2a;
+  --muted:#a2a7a4;
+  --text:#f4f6f4;
+  --green:#c5f36a;
+  --green-deep:#a8e448;
+  --accent-soft:rgba(197,243,106,.14)
+}
+:root[data-theme="lime"]{
+  --green:#c5f36a;
+  --green-deep:#a8e448;
+  --accent-soft:rgba(197,243,106,.14)
+}
+.app-shell,.sidebar,.main-panel{border-color:rgba(197,243,106,.04)}
+.brand-mark{background:var(--green);color:#17220f}
+.nav-item.active{color:#dfffa0}
+.search-box:focus-within{border-color:rgba(197,243,106,.42)}
+.install-button,.primary-button,.play-button,.quick-play,.row-play{background:var(--green);color:#17220f}
+.play-button{border-radius:50%;box-shadow:0 8px 22px rgba(197,243,106,.12);transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.play-button:hover{background:#d5ff84;transform:scale(1.08);box-shadow:0 0 0 7px rgba(197,243,106,.11)}
+.control-button{border-radius:50%;transition:transform .16s ease,background .16s ease,color .16s ease}
+.control-button:hover{transform:scale(1.08)}
+.control-button.on{background:var(--accent-soft);color:var(--green)}
+.quick-card{border-radius:11px;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+.quick-card:hover{transform:translateY(-3px)}
+.quick-card .quick-cover{border-radius:10px 0 0 10px}
+.secondary-button,.profile-pill,.install-button{border-radius:999px}
+.heart-button,.like-button,.row-play{border-radius:50%;transition:transform .16s ease,background .16s ease,color .16s ease}
+.heart-button:hover,.like-button:hover{transform:scale(1.08)}
+.row-play:hover{transform:scale(1.08);background:#d5ff84}
+.mobile-nav-item{border-radius:12px;transition:background .16s ease,color .16s ease,transform .16s ease}
+.mobile-nav-item:active{transform:scale(.94)}
+.control-button:active,.play-button:active,.quick-play:active,.row-play:active,.heart-button:active,.like-button:active,.install-button:active{transform:scale(.92)}
+
+@media(max-width:640px){
+  .player-bar{grid-template-columns:minmax(0,1fr) auto}
+  .player-controls{gap:7px}
+  .control-button{width:36px;height:36px}
+  .play-button{width:42px;height:42px}
+  .quick-card{border-radius:10px}
+  .quick-card .quick-cover{border-radius:9px 0 0 9px}
+  .mobile-nav-item{margin:2px}
+}
+
+/* Compact Chrome viewport fixes */
+html,body{width:100%;max-width:100%;overflow:hidden}
+.app-shell{width:100%;max-width:100%;overflow:hidden}
+.main-panel,.topbar,.content-scroll,.player-bar{min-width:0}
+.top-actions{flex:0 0 auto}
+.search-box{flex:1 1 370px}
+.quick-grid,.track-table-wrap{max-width:100%}
+.now-playing,.now-meta,.player-center,.player-right{min-width:0}
+.now-meta{display:none}
+.player-bar{max-width:100%;overflow:hidden}
+
+@media(max-width:900px){
+  .topbar{gap:10px;padding-inline:16px}
+  .profile-pill{display:none}
+  .player-bar{grid-template-columns:minmax(150px,.8fr) minmax(220px,1.2fr) 90px}
+  .player-right input{width:58px}
+}
+
+@media(max-width:640px){
+  .topbar{width:100%;padding-inline:12px}
+  .top-actions{margin-left:8px}
+  .install-button{max-width:92px}
+  .now-playing{min-width:0}
+  .now-meta{max-width:calc(100vw - 210px)}
+  .now-meta b,.now-meta span{max-width:100%}
+  .player-controls{max-width:100%}
+  .player-bar{grid-template-columns:minmax(64px,1fr) auto}
+  .now-playing-open{min-width:0}
+  .like-button{display:none}
+  .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .track-table{table-layout:fixed}
+  .song-title-cell{max-width:100%}
+  .duration-col{width:54px}
+  .track-count{white-space:nowrap}
+}
+
+@media(max-width:365px){
+  .topbar{gap:6px;padding-inline:8px}
+  .search-box{min-width:0}
+  .install-button{width:82px;padding-inline:8px;font-size:9px}
+  .now-playing-open{max-width:62px}
+  .now-meta{display:none}
+  .cover-art{width:40px;height:40px;flex-basis:40px}
+  .player-controls{gap:5px}
+  .control-button{width:36px;height:36px;min-width:36px}
+  .play-button{width:42px;height:42px;min-width:42px}
+}
+
+/* Unique, evenly scaled vector control icons */
+.player-controls{gap:16px}
+.control-button{
+  width:44px;
+  height:44px;
+  min-width:44px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  padding:10px
+}
+.control-button svg{
+  width:22px;
+  height:22px;
+  display:block;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.9;
+  stroke-linecap:round;
+  stroke-linejoin:round
+}
+.skip-control svg{width:24px;height:24px}
+.skip-control svg path:first-child{fill:none}
+.skip-control svg path:last-child{fill:currentColor;stroke:none}
+.shuffle-control svg,.repeat-control svg{stroke-width:1.65}
+.play-button{
+  width:54px;
+  height:54px;
+  min-width:54px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  padding:0
+}
+.play-button svg{
+  width:27px;
+  height:27px;
+  display:block;
+  fill:currentColor;
+  stroke:none
+}
+.play-button .pause-icon{width:24px;height:24px}
+.play-button .play-icon:not(.pause-icon){transform:none}
+.repeat-button.repeat-one:before{display:none}
+.repeat-control.repeat-one:after{content:"1";position:absolute;right:8px;top:6px;font-size:9px;font-weight:800;color:var(--green)}
+
+@media(max-width:640px){
+  .player-controls{gap:9px}
+  .control-button{width:40px;height:40px;min-width:40px;padding:9px}
+  .control-button svg{width:21px;height:21px}
+  .skip-control svg{width:23px;height:23px}
+  .play-button{width:46px;height:46px;min-width:46px}
+  .play-button svg{width:25px;height:25px}
+  .play-button .pause-icon{width:22px;height:22px}
+  .repeat-control.repeat-one:after{right:7px;top:5px}
+}
+
