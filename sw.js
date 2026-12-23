@@ -1,5 +1,5 @@
-const CACHE='soundwave-shell-v21';
-const FILES=['./','./index.html','./styles.css?v=18','./app.js?v=18','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
+const CACHE='soundwave-shell-v22';
+const FILES=['./','./index.html','./styles.css?v=18','./app.js?v=19','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)));
   self.skipWaiting();
